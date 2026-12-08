@@ -53,8 +53,8 @@ the corpus text, and `ragkit ingest` rebuilds the index when that digest changes
 document structure, keeps code blocks whole, and prefixes `title > H2 > H3` to the indexed text as a
 deterministic stand-in for
 [contextual retrieval](https://www.anthropic.com/news/contextual-retrieval). Fixed windows remain
-for comparison (E007). Token counts use a regex tokenizer, so 400 is approximate; on FastAPI the
-mean chunk is 221.8 tokens and p95 is 394.
+for comparison (the `fixed` chunker). Token counts use a regex tokenizer, so 400 is approximate; on the FastAPI docs
+(RAG-say-no) the mean chunk is 221.8 tokens and p95 is 394.
 
 **bge-small-en-v1.5 + ms-marco-MiniLM-L6-v2 by default.** Both are small enough for CPU (33.4M and
 22.7M parameters). bge-m3 with bge-reranker-v2-m3, and gte-modernbert, are candidate experiments; the
