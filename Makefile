@@ -5,9 +5,8 @@ RUN := uv run --no-sync
 CONFIG ?= configs/toy.yaml
 EVALSET ?= evals/datasets/toy.jsonl
 SPLIT ?= test
-ABLATION_SET ?= evals/datasets/fastapi.jsonl
 
-.PHONY: setup setup-ml hooks test test-slow lint format data ingest eval tune ablation report serve
+.PHONY: setup setup-ml hooks test test-slow lint format ingest eval tune report serve
 
 setup:            ## core + LLM SDKs + plotting + API + dev tools; enough for tests and the offline baseline
 	uv sync --extra llm --extra evals --extra api
@@ -27,15 +26,12 @@ test-slow:        ## real embedding/reranker models (needs setup-ml, downloads ~
 	RAGKIT_SLOW=1 $(RUN) pytest tests/integration
 
 lint:
-	$(RUN) ruff check src tests scripts
-	$(RUN) ruff format --check src tests scripts
+	$(RUN) ruff check src tests
+	$(RUN) ruff format --check src tests
 
 format:
-	$(RUN) ruff check --fix src tests scripts
-	$(RUN) ruff format src tests scripts
-
-data:             ## clone FastAPI docs at the pinned commit into data/raw and preprocess to data/processed
-	$(RUN) python scripts/prepare_fastapi_docs.py
+	$(RUN) ruff check --fix src tests
+	$(RUN) ruff format src tests
 
 ingest:           ## build the index for CONFIG (default: offline toy)
 	$(RUN) ragkit ingest -c $(CONFIG)
@@ -46,13 +42,8 @@ eval: ingest      ## run EVALSET/SPLIT through CONFIG and write runs/<stamp>_<na
 tune: ingest      ## pick the score threshold on the calib split, write configs/tuned/
 	$(RUN) ragkit tune -c $(CONFIG) -e $(EVALSET)
 
-ablation:         ## E001-E007 on ABLATION_SET/SPLIT (needs make data, setup-ml and LLM_* in .env)
-	@for c in configs/experiments/E*.yaml; do \
-		$(RUN) ragkit ingest -c $$c && $(RUN) ragkit eval -c $$c -e $(ABLATION_SET) --split $(SPLIT) || exit 1; \
-	done
-
-report:           ## ablation table from the newest run per config
-	$(RUN) ragkit report --split $(SPLIT) --prefix E --out artifacts/reports/ablation_$(SPLIT).md
+report:           ## comparison table from the newest run per config
+	$(RUN) ragkit report --split $(SPLIT) --out artifacts/reports/report_$(SPLIT).md
 
 serve: ingest     ## POST /ask and GET /health on http://127.0.0.1:8000 for CONFIG
 	$(RUN) ragkit serve -c $(CONFIG)

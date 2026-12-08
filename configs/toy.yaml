@@ -1,7 +1,15 @@
-# Offline smoke config on the fictional Quokka docs: no downloads, no API key. Used by CI.
-extends: base.yaml
+# Offline smoke config on the fictional Quokka docs: no downloads, no API key. Used by CI and as a
+# starting point for a project's own base config.
 name: toy
-corpus: {path: data/toy}
+corpus:
+  path: data/toy
+  extensions: [".md"]
+chunker: {impl: markdown_heading, max_tokens: 400, min_tokens: 80}
+embedder: {impl: hashing}
 retriever: {impl: hybrid}
+retrieval: {candidates: 50, rerank_candidates: 30, context_size: 5}
 reranker: {impl: lexical}
+generator: {impl: extractive}
+abstention: {enabled: false}
 verifier: {impl: quote}
+judge: {impl: lexical}

@@ -1,7 +1,7 @@
 [project]
-name = "rag-say-no"
-version = "0.1.0"
-description = "Grounded RAG that cites every claim and abstains when the documents do not support an answer."
+name = "ragkit"
+version = "0.2.0"
+description = "Reusable grounded-RAG toolkit: swappable retrieval, reranking, generation, abstention gates, citation verification and evals."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
@@ -23,6 +23,9 @@ llm = [
 ]
 evals = ["matplotlib>=3.9"]
 api = ["fastapi>=0.115", "uvicorn>=0.30"]
+
+[project.urls]
+Repository = "https://github.com/MAJIIDMN/ragkit"
 
 [project.scripts]
 ragkit = "ragkit.cli:app"

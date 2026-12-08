@@ -21,8 +21,8 @@ jobs:
         run: uv sync --frozen --extra llm --extra evals --extra api
       - name: Lint
         run: |
-          uv run --no-sync ruff check src tests scripts
-          uv run --no-sync ruff format --check src tests scripts
+          uv run --no-sync ruff check src tests
+          uv run --no-sync ruff format --check src tests
       - name: Test
         run: uv run --no-sync pytest
       - name: Offline eval smoke run (toy corpus, no API key)

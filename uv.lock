@@ -1823,8 +1823,8 @@ wheels = [
 ]
 
 [[package]]
-name = "rag-say-no"
-version = "0.1.0"
+name = "ragkit"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "bm25s" },
